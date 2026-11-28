@@ -1,577 +1,603 @@
-# OpenClash 配置 - 主力 VPS（AI 走 VPS）+ Cloudflare 优选节点（其他走 CF）
-# 生成时间：2026-11-28
-# VPS 节点：kenny.cjpp.de5.net（3x-ui 订阅）
-# CF 节点：edt8585.pages.dev 订阅（10 个 CF 官方优选 IP）
-
+---
 port: 7890
 socks-port: 7891
 allow-lan: true
 mode: rule
 log-level: info
-external-controller: 127.0.0.1:9090
-
+external-controller: 0.0.0.0:9090
 dns:
   enable: true
   ipv6: false
   default-nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
+  - 223.5.5.5
+  - 119.29.29.29
   nameserver:
-    - https://dns.alidns.com/dns-query
-    - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
   fallback:
-    - https://dns.google/dns-query
-    - https://cloudflare-dns.com/dns-query
+  - https://dns.google/dns-query
+  - https://cloudflare-dns.com/dns-query
   fallback-filter:
     geoip: true
     geoip-code: CN
     ipcidr:
-      - 240.0.0.0/4
-
+    - 240.0.0.0/4
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  listen: 0.0.0.0:7874
+  respect-rules: false
+  use-hosts: true
 proxies:
-  # ===== 主力 VPS 节点（AI 走这里）=====
-  - name: "VPS-kenny-33"
-    type: vless
-    server: kenny.cjpp.de5.net
-    port: 443
-    uuid: c0ae4a1a-8868-472c-9fc6-e7e18b038147
-    tls: true
-    servername: www.amazon.com
-    reality-opts:
-      public-key: 2iNX8aKx6-yGFhAhCI8_v9FfHLWpqMps73D4ihKNRQk
-      short-id: b06e2f8029e5
-    client-fingerprint: chrome
-    flow: xtls-rprx-vision
-    udp: true
-
-  - name: "VPS-kenny-resi"
-    type: vless
-    server: kenny.cjpp.de5.net
-    port: 40001
-    uuid: c0ae4a1a-8868-472c-9fc6-e7e18b038147
-    tls: true
-    servername: www.amazon.com
-    reality-opts:
-      public-key: 2iNX8aKx6-yGFhAhCI8_v9FfHLWpqMps73D4ihKNRQk
-      short-id: 7af36b79
-    client-fingerprint: chrome
-    flow: xtls-rprx-vision
-    udp: true
-
-  - name: "VPS-kenny-66-tls"
-    type: vless
-    server: kenny.cjpp.de5.net
-    port: 11760
-    uuid: c0ae4a1a-8868-472c-9fc6-e7e18b038147
-    tls: true
-    servername: kenny.cjpp.de5.net
-    alpn:
-      - h2
-      - http/1.1
-    client-fingerprint: chrome
-    flow: xtls-rprx-vision
-    udp: true
-
-  # ===== Cloudflare 优选节点（其他走这里）=====
-  - name: "CF-优选1"
-    type: vless
-    server: 104.17.104.234
-    port: 2053
-    uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
-    tls: true
-    servername: edt8585.pages.dev
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: edt8585.pages.dev
-    udp: true
-
-  - name: "CF-优选2"
-    type: vless
-    server: 104.19.46.133
-    port: 2053
-    uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
-    tls: true
-    servername: edt8585.pages.dev
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: edt8585.pages.dev
-    udp: true
-
-  - name: "CF-优选3"
-    type: vless
-    server: 172.64.146.27
-    port: 2096
-    uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
-    tls: true
-    servername: edt8585.pages.dev
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: edt8585.pages.dev
-    udp: true
-
-  - name: "CF-优选4"
-    type: vless
-    server: 104.19.39.103
-    port: 2087
-    uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
-    tls: true
-    servername: edt8585.pages.dev
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: edt8585.pages.dev
-    udp: true
-
-  - name: "CF-优选5"
-    type: vless
-    server: 104.19.17.195
-    port: 443
-    uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
-    tls: true
-    servername: edt8585.pages.dev
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: edt8585.pages.dev
-    udp: true
-
-  - name: "CF-优选6"
-    type: vless
-    server: 172.67.154.4
-    port: 8443
-    uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
-    tls: true
-    servername: edt8585.pages.dev
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: edt8585.pages.dev
-    udp: true
-
-  - name: "CF-优选7"
-    type: vless
-    server: 104.18.42.111
-    port: 2087
-    uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
-    tls: true
-    servername: edt8585.pages.dev
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: edt8585.pages.dev
-    udp: true
-
-  - name: "CF-优选8"
-    type: vless
-    server: 104.18.35.8
-    port: 2087
-    uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
-    tls: true
-    servername: edt8585.pages.dev
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: edt8585.pages.dev
-    udp: true
-
-  - name: "CF-优选9"
-    type: vless
-    server: 104.18.39.131
-    port: 443
-    uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
-    tls: true
-    servername: edt8585.pages.dev
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: edt8585.pages.dev
-    udp: true
-
-  - name: "CF-优选10"
-    type: vless
-    server: 172.64.83.162
-    port: 2096
-    uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
-    tls: true
-    servername: edt8585.pages.dev
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: edt8585.pages.dev
-    udp: true
-
-  # ===== Cloudflare cf3 订阅 Trojan 节点（优选 IP + 保底）=====
-  - name: "CF3-优选S01-T"
-    type: trojan
-    server: 104.16.128.11
-    port: 443
-    password: 98bf464f-e636-4b9a-a317-51640b7195b2
-    tls: true
-    sni: cf3.07fv8.de5.net
-    network: ws
-    ws-opts:
-      path: /98bf464f-e636-4b9a-a317-51640b7195b2?ed=2048
-      headers:
-        Host: cf3.07fv8.de5.net
-    udp: true
-
-  - name: "CF3-优选S02-T"
-    type: trojan
-    server: 172.67.72.4
-    port: 443
-    password: 98bf464f-e636-4b9a-a317-51640b7195b2
-    tls: true
-    sni: cf3.07fv8.de5.net
-    network: ws
-    ws-opts:
-      path: /98bf464f-e636-4b9a-a317-51640b7195b2?ed=2048
-      headers:
-        Host: cf3.07fv8.de5.net
-    udp: true
-
-  - name: "CF3-优选S04-T"
-    type: trojan
-    server: 104.16.66.7
-    port: 443
-    password: 98bf464f-e636-4b9a-a317-51640b7195b2
-    tls: true
-    sni: cf3.07fv8.de5.net
-    network: ws
-    ws-opts:
-      path: /98bf464f-e636-4b9a-a317-51640b7195b2?ed=2048
-      headers:
-        Host: cf3.07fv8.de5.net
-    udp: true
-
-  - name: "CF3-优选S05-T"
-    type: trojan
-    server: 104.16.88.7
-    port: 443
-    password: 98bf464f-e636-4b9a-a317-51640b7195b2
-    tls: true
-    sni: cf3.07fv8.de5.net
-    network: ws
-    ws-opts:
-      path: /98bf464f-e636-4b9a-a317-51640b7195b2?ed=2048
-      headers:
-        Host: cf3.07fv8.de5.net
-    udp: true
-
-  - name: "CF3-保底01-T"
-    type: trojan
-    server: 104.16.98.7
-    port: 443
-    password: 98bf464f-e636-4b9a-a317-51640b7195b2
-    tls: true
-    sni: cf3.07fv8.de5.net
-    network: ws
-    ws-opts:
-      path: /98bf464f-e636-4b9a-a317-51640b7195b2?ed=2048
-      headers:
-        Host: cf3.07fv8.de5.net
-    udp: true
-
-  - name: "CF3-保底02-T"
-    type: trojan
-    server: 104.17.2.7
-    port: 443
-    password: 98bf464f-e636-4b9a-a317-51640b7195b2
-    tls: true
-    sni: cf3.07fv8.de5.net
-    network: ws
-    ws-opts:
-      path: /98bf464f-e636-4b9a-a317-51640b7195b2?ed=2048
-      headers:
-        Host: cf3.07fv8.de5.net
-    udp: true
-
-  # ===== yins.win 机场节点（Hysteria2 + VLESS Reality）=====
-  - name: "机场-XTOM-H2"
-    type: hysteria2
-    server: xtom.yins.win
-    port: 58941
-    password: ffdcb8da-d369-44ad-b18f-e5604721f6f9
-    sni: xtom.yins.win
-    obfs: salamander
-    obfs-password: <redacted>
-    ports: 58941-59041
-    udp: true
-
-  - name: "机场-D-H2"
-    type: hysteria2
-    server: d.yins.win
-    port: 46632
-    password: ffdcb8da-d369-44ad-b18f-e5604721f6f9
-    sni: d.yins.win
-    obfs: salamander
-    obfs-password: <redacted>
-    ports: 46632-46732
-    udp: true
-
-  - name: "机场-VHS-H2"
-    type: hysteria2
-    server: vhs.demonyin.eu.org
-    port: 22006
-    password: ffdcb8da-d369-44ad-b18f-e5604721f6f9
-    sni: vhs.demonyin.eu.org
-    obfs: salamander
-    obfs-password: <redacted>
-    ports: 22006-22106
-    udp: true
-
-  - name: "机场-SB-H2"
-    type: hysteria2
-    server: softbank.yins.win
-    port: 53587
-    password: ffdcb8da-d369-44ad-b18f-e5604721f6f9
-    sni: softbank.yins.win
-    obfs: salamander
-    obfs-password: <redacted>
-    ports: 53587-53687
-    udp: true
-
-  - name: "机场-RABI-H2"
-    type: hysteria2
-    server: rabisu.demonyin.eu.org
-    port: 53160
-    password: ffdcb8da-d369-44ad-b18f-e5604721f6f9
-    sni: rabisu.demonyin.eu.org
-    obfs: salamander
-    obfs-password: <redacted>
-    ports: 53160-53260
-    udp: true
-
-  - name: "机场-XTOM-VL"
-    type: vless
-    server: xtom.yins.win
-    port: 42044
-    uuid: ffdcb8da-d369-44ad-b18f-e5604721f6f9
-    tls: true
-    servername: xtom.yins.win
-    reality-opts:
-      public-key: cQ5d6rZOayx4_gTSn8SslueL-YfoYtmgSZW9XjIRQQg
-      short-id: d45a01d1
-    client-fingerprint: chrome
-    flow: xtls-rprx-vision
-    udp: true
-
-  - name: "机场-D-VL"
-    type: vless
-    server: d.yins.win
-    port: 55899
-    uuid: ffdcb8da-d369-44ad-b18f-e5604721f6f9
-    tls: true
-    servername: d.yins.win
-    reality-opts:
-      public-key: bgXU-MeKeJpCYfB6Ng59hxDnEbWU_AZrefjohu4ZmEU
-      short-id: c4e75c16
-    client-fingerprint: chrome
-    flow: xtls-rprx-vision
-    udp: true
-
-  - name: "机场-SB-VL"
-    type: vless
-    server: softbank.yins.win
-    port: 16241
-    uuid: ffdcb8da-d369-44ad-b18f-e5604721f6f9
-    tls: true
-    servername: softbank.yins.win
-    reality-opts:
-      public-key: ASFOy4wj4xwbiTOHg52xZ58RkaJecg5xHOi4HSJnHRM
-      short-id: 2e683d6f
-    client-fingerprint: chrome
-    flow: xtls-rprx-vision
-    udp: true
-
+- name: VPS-kenny-33
+  type: vless
+  server: kenny.cjpp.de5.net
+  port: 443
+  uuid: c0ae4a1a-8868-472c-9fc6-e7e18b038147
+  tls: true
+  servername: www.amazon.com
+  reality-opts:
+    public-key: 2iNX8aKx6-yGFhAhCI8_v9FfHLWpqMps73D4ihKNRQk
+    short-id: "b06e2f8029e5"
+    spiderX: "/dd08d5a74833c64"
+  client-fingerprint: chrome
+  udp: true
+- name: VPS-kenny-resi
+  type: vless
+  server: kenny.cjpp.de5.net
+  port: 40001
+  uuid: c0ae4a1a-8868-472c-9fc6-e7e18b038147
+  tls: true
+  servername: www.amazon.com
+  reality-opts:
+    public-key: 2iNX8aKx6-yGFhAhCI8_v9FfHLWpqMps73D4ihKNRQk
+    short-id: "7af36b79"
+  client-fingerprint: chrome
+  udp: true
+- name: VPS-kenny-66-tls
+  type: vless
+  server: kenny.cjpp.de5.net
+  port: 11760
+  uuid: c0ae4a1a-8868-472c-9fc6-e7e18b038147
+  tls: true
+  servername: kenny.cjpp.de5.net
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  udp: true
+- name: VPS-hy2
+  type: hysteria2
+  server: kenny.cjpp.de5.net
+  port: 8443
+  password: xfol4fu07c214m39
+  alpn:
+  - h3
+  sni: kenny.cjpp.de5.net
+  obfs: salamander
+  obfs-password: vbdnu12cq1js7nhx
+  client-fingerprint: chrome
+- name: CF-优选1
+  type: vless
+  server: 104.17.104.234
+  port: 2053
+  uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
+  tls: true
+  servername: edt8585.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: "/"
+    headers:
+      Host: edt8585.pages.dev
+  udp: true
+- name: CF-优选2
+  type: vless
+  server: 104.19.46.133
+  port: 2053
+  uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
+  tls: true
+  servername: edt8585.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: "/"
+    headers:
+      Host: edt8585.pages.dev
+  udp: true
+- name: CF-优选3
+  type: vless
+  server: 172.64.146.27
+  port: 2096
+  uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
+  tls: true
+  servername: edt8585.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: "/"
+    headers:
+      Host: edt8585.pages.dev
+  udp: true
+- name: CF-优选4
+  type: vless
+  server: 104.19.39.103
+  port: 2087
+  uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
+  tls: true
+  servername: edt8585.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: "/"
+    headers:
+      Host: edt8585.pages.dev
+  udp: true
+- name: CF-优选5
+  type: vless
+  server: 104.19.17.195
+  port: 443
+  uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
+  tls: true
+  servername: edt8585.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: "/"
+    headers:
+      Host: edt8585.pages.dev
+  udp: true
+- name: CF-优选6
+  type: vless
+  server: 172.67.154.4
+  port: 8443
+  uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
+  tls: true
+  servername: edt8585.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: "/"
+    headers:
+      Host: edt8585.pages.dev
+  udp: true
+- name: CF-优选7
+  type: vless
+  server: 104.18.42.111
+  port: 2087
+  uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
+  tls: true
+  servername: edt8585.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: "/"
+    headers:
+      Host: edt8585.pages.dev
+  udp: true
+- name: CF-优选8
+  type: vless
+  server: 104.18.35.8
+  port: 2087
+  uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
+  tls: true
+  servername: edt8585.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: "/"
+    headers:
+      Host: edt8585.pages.dev
+  udp: true
+- name: CF-优选9
+  type: vless
+  server: 104.18.39.131
+  port: 443
+  uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
+  tls: true
+  servername: edt8585.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: "/"
+    headers:
+      Host: edt8585.pages.dev
+  udp: true
+- name: CF-优选10
+  type: vless
+  server: 172.64.83.162
+  port: 2096
+  uuid: aec24981-68f4-4c92-8de6-fbcf857a6ab5
+  tls: true
+  servername: edt8585.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: "/"
+    headers:
+      Host: edt8585.pages.dev
+  udp: true
+- name: CF3-优选S01-T
+  type: trojan
+  server: 104.16.128.11
+  port: 443
+  password: 98bf464f-e636-4b9a-a317-51640b7195b2
+  tls: true
+  sni: cf3.07fv8.de5.net
+  network: ws
+  ws-opts:
+    path: "/98bf464f-e636-4b9a-a317-51640b7195b2?ed=2048"
+    headers:
+      Host: cf3.07fv8.de5.net
+  udp: true
+- name: CF3-优选S02-T
+  type: trojan
+  server: 172.67.72.4
+  port: 443
+  password: 98bf464f-e636-4b9a-a317-51640b7195b2
+  tls: true
+  sni: cf3.07fv8.de5.net
+  network: ws
+  ws-opts:
+    path: "/98bf464f-e636-4b9a-a317-51640b7195b2?ed=2048"
+    headers:
+      Host: cf3.07fv8.de5.net
+  udp: true
+- name: CF3-优选S04-T
+  type: trojan
+  server: 104.16.66.7
+  port: 443
+  password: 98bf464f-e636-4b9a-a317-51640b7195b2
+  tls: true
+  sni: cf3.07fv8.de5.net
+  network: ws
+  ws-opts:
+    path: "/98bf464f-e636-4b9a-a317-51640b7195b2?ed=2048"
+    headers:
+      Host: cf3.07fv8.de5.net
+  udp: true
+- name: CF3-优选S05-T
+  type: trojan
+  server: 104.16.88.7
+  port: 443
+  password: 98bf464f-e636-4b9a-a317-51640b7195b2
+  tls: true
+  sni: cf3.07fv8.de5.net
+  network: ws
+  ws-opts:
+    path: "/98bf464f-e636-4b9a-a317-51640b7195b2?ed=2048"
+    headers:
+      Host: cf3.07fv8.de5.net
+  udp: true
+- name: CF3-保底01-T
+  type: trojan
+  server: 104.16.98.7
+  port: 443
+  password: 98bf464f-e636-4b9a-a317-51640b7195b2
+  tls: true
+  sni: cf3.07fv8.de5.net
+  network: ws
+  ws-opts:
+    path: "/98bf464f-e636-4b9a-a317-51640b7195b2?ed=2048"
+    headers:
+      Host: cf3.07fv8.de5.net
+  udp: true
+- name: CF3-保底02-T
+  type: trojan
+  server: 104.17.2.7
+  port: 443
+  password: 98bf464f-e636-4b9a-a317-51640b7195b2
+  tls: true
+  sni: cf3.07fv8.de5.net
+  network: ws
+  ws-opts:
+    path: "/98bf464f-e636-4b9a-a317-51640b7195b2?ed=2048"
+    headers:
+      Host: cf3.07fv8.de5.net
+  udp: true
+- name: 机场-XTOM-H2
+  type: hysteria2
+  server: xtom.yins.win
+  port: 58941
+  password: ffdcb8da-d369-44ad-b18f-e5604721f6f9
+  sni: xtom.yins.win
+  obfs: salamander
+  obfs-password: "<redacted>"
+  ports: 58941-59041
+  udp: true
+- name: 机场-D-H2
+  type: hysteria2
+  server: d.yins.win
+  port: 46632
+  password: ffdcb8da-d369-44ad-b18f-e5604721f6f9
+  sni: d.yins.win
+  obfs: salamander
+  obfs-password: "<redacted>"
+  ports: 46632-46732
+  udp: true
+- name: 机场-VHS-H2
+  type: hysteria2
+  server: vhs.demonyin.eu.org
+  port: 22006
+  password: ffdcb8da-d369-44ad-b18f-e5604721f6f9
+  sni: vhs.demonyin.eu.org
+  obfs: salamander
+  obfs-password: "<redacted>"
+  ports: 22006-22106
+  udp: true
+- name: 机场-SB-H2
+  type: hysteria2
+  server: softbank.yins.win
+  port: 53587
+  password: ffdcb8da-d369-44ad-b18f-e5604721f6f9
+  sni: softbank.yins.win
+  obfs: salamander
+  obfs-password: "<redacted>"
+  ports: 53587-53687
+  udp: true
+- name: 机场-RABI-H2
+  type: hysteria2
+  server: rabisu.demonyin.eu.org
+  port: 53160
+  password: ffdcb8da-d369-44ad-b18f-e5604721f6f9
+  sni: rabisu.demonyin.eu.org
+  obfs: salamander
+  obfs-password: "<redacted>"
+  ports: 53160-53260
+  udp: true
+- name: 机场-XTOM-VL
+  type: vless
+  server: xtom.yins.win
+  port: 42044
+  uuid: ffdcb8da-d369-44ad-b18f-e5604721f6f9
+  tls: true
+  servername: xtom.yins.win
+  reality-opts:
+    public-key: cQ5d6rZOayx4_gTSn8SslueL-YfoYtmgSZW9XjIRQQg
+    short-id: "d45a01d1"
+  client-fingerprint: chrome
+  udp: true
+- name: 机场-D-VL
+  type: vless
+  server: d.yins.win
+  port: 55899
+  uuid: ffdcb8da-d369-44ad-b18f-e5604721f6f9
+  tls: true
+  servername: d.yins.win
+  reality-opts:
+    public-key: bgXU-MeKeJpCYfB6Ng59hxDnEbWU_AZrefjohu4ZmEU
+    short-id: "c4e75c16"
+  client-fingerprint: chrome
+  udp: true
+- name: 机场-SB-VL
+  type: vless
+  server: softbank.yins.win
+  port: 16241
+  uuid: ffdcb8da-d369-44ad-b18f-e5604721f6f9
+  tls: true
+  servername: softbank.yins.win
+  reality-opts:
+    public-key: ASFOy4wj4xwbiTOHg52xZ58RkaJecg5xHOi4HSJnHRM
+    short-id: "2e683d6f"
+  client-fingerprint: chrome
+  udp: true
 proxy-groups:
-  # AI 专用组：走主力 VPS
-  - name: "🤖 AI"
-    type: select
-    proxies:
-      - "VPS-kenny-33"
-      - "VPS-kenny-resi"
-      - "VPS-kenny-66-tls"
-
-  # CF 自动选择组：测速选最快的 CF 节点
-  - name: "☁️ CF"
-    type: url-test
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    proxies:
-      - "CF-优选1"
-      - "CF-优选2"
-      - "CF-优选3"
-      - "CF-优选4"
-      - "CF-优选5"
-      - "CF-优选6"
-      - "CF-优选7"
-      - "CF-优选8"
-      - "CF-优选9"
-      - "CF-优选10"
-      - "CF3-优选S01-T"
-      - "CF3-优选S02-T"
-      - "CF3-优选S04-T"
-      - "CF3-优选S05-T"
-      - "CF3-保底01-T"
-      - "CF3-保底02-T"
-
-  # 总入口
-  - name: "🚀 PROXY"
-    type: select
-    proxies:
-      - "🤖 AI"
-      - "☁️ CF"
-      - "🛫 机场"
-      - DIRECT
-
-  # 机场组：yins.win，测速选最快的
-  - name: "🛫 机场"
-    type: url-test
-    url: http://www.gstatic.com/generate_204
-    interval: 300
-    tolerance: 50
-    proxies:
-      - "机场-XTOM-H2"
-      - "机场-D-H2"
-      - "机场-VHS-H2"
-      - "机场-SB-H2"
-      - "机场-RABI-H2"
-      - "机场-XTOM-VL"
-      - "机场-D-VL"
-      - "机场-SB-VL"
-
+- name: "\U0001F916 AI"
+  type: select
+  proxies:
+  - VPS-hy2
+  - VPS-kenny-66-tls
+- name: "☁️ CF"
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - CF-优选1
+  - CF-优选2
+  - CF-优选3
+  - CF-优选4
+  - CF-优选5
+  - CF-优选6
+  - CF-优选7
+  - CF-优选8
+  - CF-优选9
+  - CF-优选10
+  - CF3-优选S01-T
+  - CF3-优选S02-T
+  - CF3-优选S04-T
+  - CF3-优选S05-T
+  - CF3-保底01-T
+  - CF3-保底02-T
+- name: "\U0001F680 PROXY"
+  type: select
+  proxies:
+  - "\U0001F916 AI"
+  - "☁️ CF"
+  - "\U0001F6EB 机场"
+  - DIRECT
+- name: "\U0001F6EB 机场"
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  proxies:
+  - 机场-XTOM-H2
+  - 机场-D-H2
+  - 机场-VHS-H2
+  - 机场-SB-H2
+  - 机场-RABI-H2
+  - 机场-XTOM-VL
+  - 机场-D-VL
+  - 机场-SB-VL
+rule-providers:
+  adblock:
+    type: http
+    behavior: domain
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-clash.yaml
+    path: "./rule_provider/adblock.yaml"
+    interval: 86400
 rules:
-  # ===== AI 服务 → 走 VPS =====
-  # OpenAI / ChatGPT
-  - DOMAIN-SUFFIX,openai.com,🤖 AI
-  - DOMAIN-SUFFIX,chatgpt.com,🤖 AI
-  - DOMAIN-SUFFIX,oaiusercontent.com,🤖 AI
-  # Google Gemini / AI Studio
-  - DOMAIN-SUFFIX,gemini.google.com,🤖 AI
-  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,🤖 AI
-  - DOMAIN-SUFFIX,ai.google.dev,🤖 AI
-  - DOMAIN-SUFFIX,aistudio.google.com,🤖 AI
-  - DOMAIN-SUFFIX,bard.google.com,🤖 AI
-  - DOMAIN-SUFFIX,deepmind.google.com,🤖 AI
-  # Anthropic Claude
-  - DOMAIN-SUFFIX,claude.ai,🤖 AI
-  - DOMAIN-SUFFIX,anthropic.com,🤖 AI
-  # xAI Grok
-  - DOMAIN-SUFFIX,x.ai,🤖 AI
-  - DOMAIN-SUFFIX,grok.com,🤖 AI
-  # DeepSeek
-  - DOMAIN-SUFFIX,deepseek.com,🤖 AI
-  # Microsoft Copilot
-  - DOMAIN-SUFFIX,copilot.microsoft.com,🤖 AI
-  - DOMAIN-SUFFIX,copilot.cloud.microsoft,🤖 AI
-  # Meta AI
-  - DOMAIN-SUFFIX,meta.ai,🤖 AI
-  - DOMAIN-SUFFIX,ai.meta.com,🤖 AI
-  # Perplexity
-  - DOMAIN-SUFFIX,perplexity.ai,🤖 AI
-  # Poe
-  - DOMAIN-SUFFIX,poe.com,🤖 AI
-  # Character.AI
-  - DOMAIN-SUFFIX,character.ai,🤖 AI
-  # Hugging Face
-  - DOMAIN-SUFFIX,huggingface.co,🤖 AI
-  # Mistral
-  - DOMAIN-SUFFIX,mistral.ai,🤖 AI
-  # Cohere
-  - DOMAIN-SUFFIX,cohere.com,🤖 AI
-  # Stability AI
-  - DOMAIN-SUFFIX,stability.ai,🤖 AI
-  # Midjourney
-  - DOMAIN-SUFFIX,midjourney.com,🤖 AI
-  # Groq
-  - DOMAIN-SUFFIX,groq.com,🤖 AI
-  # Together AI
-  - DOMAIN-SUFFIX,together.ai,🤖 AI
-  - DOMAIN-SUFFIX,together.xyz,🤖 AI
-  # Fireworks AI
-  - DOMAIN-SUFFIX,fireworks.ai,🤖 AI
-  # Replicate
-  - DOMAIN-SUFFIX,replicate.com,🤖 AI
-  # OpenRouter
-  - DOMAIN-SUFFIX,openrouter.ai,🤖 AI
-  # Cursor
-  - DOMAIN-SUFFIX,cursor.com,🤖 AI
-  - DOMAIN-SUFFIX,cursor.sh,🤖 AI
-  # GitHub Copilot
-  - DOMAIN-SUFFIX,githubcopilot.com,🤖 AI
-  - DOMAIN-SUFFIX,copilot-proxy.githubusercontent.com,🤖 AI
-  # v0 / Bolt / Lovable
-  - DOMAIN-SUFFIX,v0.dev,🤖 AI
-  - DOMAIN-SUFFIX,bolt.new,🤖 AI
-  - DOMAIN-SUFFIX,lovable.dev,🤖 AI
-  # Codeium / Windsurf
-  - DOMAIN-SUFFIX,codeium.com,🤖 AI
-  - DOMAIN-SUFFIX,windsurf.com,🤖 AI
-  # Kimi / Moonshot
-  - DOMAIN-SUFFIX,kimi.com,🤖 AI
-  - DOMAIN-SUFFIX,moonshot.cn,🤖 AI
-  - DOMAIN-SUFFIX,moonshot.ai,🤖 AI
-  # Zhipu
-  - DOMAIN-SUFFIX,zhipuai.cn,🤖 AI
-  - DOMAIN-SUFFIX,bigmodel.cn,🤖 AI
-  # Doubao
-  - DOMAIN-SUFFIX,doubao.com,🤖 AI
-  # MiniMax
-  - DOMAIN-SUFFIX,minimax.com,🤖 AI
-  # Runway
-  - DOMAIN-SUFFIX,runwayml.com,🤖 AI
-  # Leonardo
-  - DOMAIN-SUFFIX,leonardo.ai,🤖 AI
-  # Notion AI
-  - DOMAIN-SUFFIX,notion.so,🤖 AI
-  - DOMAIN-SUFFIX,notion.com,🤖 AI
-  # Grammarly
-  - DOMAIN-SUFFIX,grammarly.com,🤖 AI
-  # You.com
-  - DOMAIN-SUFFIX,you.com,🤖 AI
-  # DuckDuckGo AI
-  - DOMAIN-SUFFIX,duckduckgo.com,🤖 AI
-  # Jasper
-  - DOMAIN-SUFFIX,jasper.ai,🤖 AI
-  # Copy.ai
-  - DOMAIN-SUFFIX,copy.ai,🤖 AI
-  # Writesonic
-  - DOMAIN-SUFFIX,writesonic.com,🤖 AI
-  # Tabnine
-  - DOMAIN-SUFFIX,tabnine.com,🤖 AI
-  # Sourcegraph Cody
-  - DOMAIN-SUFFIX,sourcegraph.com,🤖 AI
-
-  # ===== 国内直连 =====
-  - GEOIP,CN,DIRECT
-  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
-  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
-  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
-  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
-
-  # ===== 其他全部 → Cloudflare =====
-  - MATCH,☁️ CF
+- "DOMAIN-SUFFIX,clientservices.googleapis.com,\U0001F916 AI"
+- RULE-SET,adblock,REJECT
+- DOMAIN-SUFFIX,deepseek.com,DIRECT
+- DOMAIN-SUFFIX,kimi.com,DIRECT
+- DOMAIN-SUFFIX,moonshot.cn,DIRECT
+- DOMAIN-SUFFIX,moonshot.ai,DIRECT
+- DOMAIN-SUFFIX,zhipuai.cn,DIRECT
+- DOMAIN-SUFFIX,doubao.com,DIRECT
+- DOMAIN-SUFFIX,minimax.com,DIRECT
+- DOMAIN-SUFFIX,chatglm.cn,DIRECT
+- DOMAIN-SUFFIX,qwen.aliyun.com,DIRECT
+- DOMAIN-SUFFIX,tongyi.aliyun.com,DIRECT
+- DOMAIN-SUFFIX,yiyan.baidu.com,DIRECT
+- DOMAIN-SUFFIX,wenxin.baidu.com,DIRECT
+- DOMAIN-SUFFIX,xinghuo.xfyun.cn,DIRECT
+- DOMAIN-SUFFIX,hunyuan.tencent.com,DIRECT
+- DOMAIN-SUFFIX,baichuan-ai.com,DIRECT
+- DOMAIN-SUFFIX,stepfun.com,DIRECT
+- DOMAIN-SUFFIX,lingyiwanwu.com,DIRECT
+- DOMAIN-SUFFIX,01.ai,DIRECT
+- DOMAIN-SUFFIX,cn,DIRECT
+- DOMAIN-SUFFIX,baidu.com,DIRECT
+- DOMAIN-SUFFIX,qq.com,DIRECT
+- DOMAIN-SUFFIX,taobao.com,DIRECT
+- DOMAIN-SUFFIX,tmall.com,DIRECT
+- DOMAIN-SUFFIX,alipay.com,DIRECT
+- DOMAIN-SUFFIX,jd.com,DIRECT
+- DOMAIN-SUFFIX,163.com,DIRECT
+- DOMAIN-SUFFIX,126.com,DIRECT
+- DOMAIN-SUFFIX,sina.com.cn,DIRECT
+- DOMAIN-SUFFIX,weibo.com,DIRECT
+- DOMAIN-SUFFIX,zhihu.com,DIRECT
+- DOMAIN-SUFFIX,bilibili.com,DIRECT
+- DOMAIN-SUFFIX,douyin.com,DIRECT
+- DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+- DOMAIN-SUFFIX,pinduoduo.com,DIRECT
+- DOMAIN-SUFFIX,meituan.com,DIRECT
+- DOMAIN-SUFFIX,iqiyi.com,DIRECT
+- DOMAIN-SUFFIX,youku.com,DIRECT
+- DOMAIN-SUFFIX,kuaishou.com,DIRECT
+- DOMAIN-SUFFIX,wechat.com,DIRECT
+- DOMAIN-SUFFIX,12306.cn,DIRECT
+- DOMAIN-SUFFIX,sohu.com,DIRECT
+- DOMAIN-SUFFIX,aliyun.com,DIRECT
+- DOMAIN-SUFFIX,tencent.com,DIRECT
+- DOMAIN-SUFFIX,360.cn,DIRECT
+- DOMAIN-SUFFIX,sogou.com,DIRECT
+- "DOMAIN-SUFFIX,x.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,twitter.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,twimg.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,youtube.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,ytimg.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,tiktok.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,tiktokv.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,tiktokv.us,\U0001F916 AI"
+- "DOMAIN-SUFFIX,tiktokcdn.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,tiktokcdn-us.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,musical.ly,\U0001F916 AI"
+- "DOMAIN-SUFFIX,byteoversea.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,ibytedtos.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,t.co,\U0001F916 AI"
+- "DOMAIN-SUFFIX,openai.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,chatgpt.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,oaiusercontent.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,gemini.google.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,generativelanguage.googleapis.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,googleapis.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,ai.google.dev,\U0001F916 AI"
+- "DOMAIN-SUFFIX,aistudio.google.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,bard.google.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,deepmind.google.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,claude.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,anthropic.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,x.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,grok.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,deepseek.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,copilot.microsoft.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,copilot.cloud.microsoft,\U0001F916 AI"
+- "DOMAIN-SUFFIX,meta.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,ai.meta.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,perplexity.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,poe.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,character.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,huggingface.co,\U0001F916 AI"
+- "DOMAIN-SUFFIX,mistral.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,cohere.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,stability.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,midjourney.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,groq.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,together.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,together.xyz,\U0001F916 AI"
+- "DOMAIN-SUFFIX,fireworks.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,replicate.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,openrouter.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,cursor.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,cursor.sh,\U0001F916 AI"
+- "DOMAIN-SUFFIX,githubcopilot.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,copilot-proxy.githubusercontent.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,v0.dev,\U0001F916 AI"
+- "DOMAIN-SUFFIX,bolt.new,\U0001F916 AI"
+- "DOMAIN-SUFFIX,lovable.dev,\U0001F916 AI"
+- "DOMAIN-SUFFIX,codeium.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,windsurf.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,kimi.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,moonshot.cn,\U0001F916 AI"
+- "DOMAIN-SUFFIX,moonshot.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,zhipuai.cn,\U0001F916 AI"
+- "DOMAIN-SUFFIX,bigmodel.cn,\U0001F916 AI"
+- "DOMAIN-SUFFIX,doubao.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,minimax.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,runwayml.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,leonardo.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,notion.so,\U0001F916 AI"
+- "DOMAIN-SUFFIX,notion.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,grammarly.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,you.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,duckduckgo.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,jasper.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,copy.ai,\U0001F916 AI"
+- "DOMAIN-SUFFIX,writesonic.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,tabnine.com,\U0001F916 AI"
+- "DOMAIN-SUFFIX,sourcegraph.com,\U0001F916 AI"
+- GEOIP,CN,DIRECT
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- MATCH,☁️ CF
+redir-port: 7892
+tproxy-port: 7895
+mixed-port: 7893
+secret: moPQyZMT
+bind-address: "*"
+external-ui: "/usr/share/openclash/ui"
+external-ui-name: metacubexd
+external-ui-url: https://codeload.github.com/MetaCubeX/metacubexd/zip/refs/heads/gh-pages
+keep-alive-interval: 15
+keep-alive-idle: 600
+ipv6: false
+experimental:
+  quic-go-disable-gso: true
+geox-url:
+  mmdb: https://testingcf.jsdelivr.net/gh/alecthw/mmdb_china_ip_list@release/lite/Country.mmdb
+  geoip: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat
+  geosite: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat
+  asn: https://testingcf.jsdelivr.net/gh/xishang0128/geoip@release/GeoLite2-ASN.mmdb
+profile:
+  store-selected: true
+ntp:
+  enable: true
+  server: time.apple.com
+  port: 123
+  interval: 30
+  write-to-system: true
+authentication:
+- Clash:i8KdxNpv
+hosts:
+  kenny.cjpp.de5.net: 104.156.150.220
+  dns.msftncsi.com: 131.107.255.255
+  openwrt.lan: lan
+  immortalwrt.lan: lan
+  lede.lan: lan
+  router.lan: lan
+  OpenWrt.lan: lan
